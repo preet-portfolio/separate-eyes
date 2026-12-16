@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Photos and other downloads: SVHN is for non-commercial use and is not ours to pass on
+data/
+*.pdf
+
+# Made by the runs; the scores in results/*.jsonl are kept, and the report's charts are in figures/
+results/*.log
+results/*.png
+
+# The website's packages and builds
+node_modules/
+.next/
+out/
+
+# Local tools
+.remember/
+.DS_Store

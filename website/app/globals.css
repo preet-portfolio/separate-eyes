@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* White page, neutral greys, one typeface. The only colours are the three designs, the same in every chart and diagram. */
+@theme static {
+  --color-page: #ffffff;
+  --color-ink: #161616;
+  --color-soft: #686868;
+  --color-line: #e6e6e6;
+  --color-shared: #d4d4d4;
+  --color-encoder: #b5388a;
+  --color-encoder_free: #f47230;
+  --color-in_fusion: #00b894;
+  --font-sans: "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  --text-small: .95rem;
+  --text-title: clamp(1.15rem, 1.05rem + .4vw, 1.4rem);
+  --text-lede: clamp(1.25rem, .5rem + 1.7vw, 1.85rem);
+  --spacing-gutter: clamp(2.5rem, 7vw, 7rem);
+  --ease-fluid: cubic-bezier(.22, 1, .36, 1);
+}
+
+@layer base {
+  html { interpolate-size: allow-keywords; }
+  body { @apply bg-page font-sans text-[clamp(1.05rem,.98rem+.3vw,1.2rem)]/[1.6] text-ink; }
+  h1, h2, h3 { @apply font-semibold text-balance; }
+  h1 { @apply text-[clamp(2.75rem,7.6vw,6.5rem)]/[.98] tracking-[-.045em]; }
+  h2 { @apply mb-[clamp(1rem,2vw,1.6rem)] text-[clamp(1.8rem,1.2rem+2.4vw,3.2rem)]/[1.06] tracking-[-.035em]; }
+  h3 { @apply mb-1 text-title/[1.3] tracking-[-.015em]; }
+  p { @apply mb-4 max-w-[62ch]; }
+  p, li, figcaption { @apply text-pretty; }
+  b { @apply font-semibold; }
+  a { @apply underline decoration-soft decoration-1 underline-offset-4 transition-colors duration-300 hover:decoration-ink; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-ink; }
+}
+
+@utility small { @apply text-small/[1.55] text-soft; }
+@utility bullets { @apply mb-4 max-w-[62ch] space-y-4; }
+@utility page-width { @apply mx-auto w-[min(1200px,100%-clamp(2.5rem,12vw,10rem))]; }
+@utility split { @apply grid items-start gap-x-gutter md:grid-cols-2; }
+@utility wide-room { @apply pt-[clamp(5rem,12vw,10rem)]; }
+
+/* A choice in a row of choices: the chosen one is dark and underlined */
+@utility choice {
+  @apply relative min-h-11 cursor-pointer text-left text-soft transition-colors duration-300 hover:text-ink aria-pressed:text-ink;
+  &::after {
+    content: "";
+    @apply absolute inset-x-0 bottom-1.5 h-[2px] origin-left scale-x-0 bg-ink transition-transform duration-500 ease-fluid motion-reduce:transition-none;
+  }
+  &[aria-pressed="true"]::after { @apply scale-x-100; }
+}
+/* An on and off button: an outline when off, filled when on */
+@utility pill {
+  @apply min-h-11 cursor-pointer rounded-full border-[1.5px] border-ink px-5 text-small font-medium transition-colors duration-300 hover:bg-line active:bg-shared aria-pressed:bg-ink aria-pressed:text-page;
+}
+
+/* Answers and tables slide open where the browser can do it, and just open elsewhere */
+@layer components {
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    overflow-clip-margin: 8px; /* room for the focus outline of a link at the edge */
+    transition: block-size .5s var(--ease-fluid), content-visibility .5s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+  summary { list-style: none; @apply transition-colors duration-300 hover:text-soft; }
+  summary::-webkit-details-marker { display: none; }
+  .sign { @apply relative size-4 shrink-0; }
+  .sign::before, .sign::after { content: ""; @apply absolute top-1/2 left-0 h-[1.5px] w-full bg-current transition-transform duration-500 ease-fluid; }
+  .sign::after { transform: rotate(90deg); }
+  details[open] > summary .sign::after { transform: rotate(0deg); }
+
+  /* The one thing that moves by itself: the picture comes together from its 64 patches */
+  .assemble { animation: assemble 1.6s .3s var(--ease-fluid) backwards; }
+  @keyframes assemble { from { gap: 3%; } }
+
+  /* Once the patches have met, the whole picture covers the hairlines between them */
+  .assemble::after {
+    content: "";
+    @apply absolute inset-0 bg-[url(/pictures/shapes.png)] bg-size-[100%_100%] [image-rendering:pixelated];
+    animation: cover 1.9s step-end;
+    transition: opacity 0s .7s;
+  }
+  .assemble[data-cut]::after { opacity: 0; transition: none; }
+  @keyframes cover { from { opacity: 0; } }
+
+  /* After a choice, the chart moves to its new values */
+  .fluid * { transition: d .7s var(--ease-fluid), transform .7s var(--ease-fluid); }
+  @media (prefers-reduced-motion: reduce) {
+    .assemble, .assemble::after { animation: none; }
+    .assemble::after, .fluid *, details::details-content, .sign::after { transition: none; }
+  }
+}

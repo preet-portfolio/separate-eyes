@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this, please cite it together with the paper it tests (listed under references)."
+type: software
+title: "Does a language model need separate eyes? A small-scale test of Unbundling Multimodal Vision Encoding"
+authors:
+  - family-names: Panchal
+    given-names: Preet
+license: MIT
+date-released: "2026-12-17"
+repository-code: "https://github.com/preet-portfolio/separate-eyes"
+references:
+  - type: article
+    title: "Unbundling Multimodal Vision Encoding"
+    authors:
+      - {family-names: Brown, given-names: Ellis}
+      - {family-names: Hoang, given-names: Chris}
+      - {family-names: Qian, given-names: Shengyi}
+      - {family-names: Li, given-names: Shang-Wen}
+      - {family-names: Lewis, given-names: Mike}
+      - {family-names: Ghazvininejad, given-names: Marjan}
+      - {family-names: Zettlemoyer, given-names: Luke}
+      - {family-names: Beyer, given-names: Lucas}
+      - {family-names: Ren, given-names: Mengye}
+      - {family-names: Verbeek, given-names: Jakob}
+      - {family-names: Xie, given-names: Saining}
+      - {family-names: Xu, given-names: Hu}
+    year: 2026
+    url: "https://arxiv.org/abs/2611.17334"
+    identifiers:
+      - {type: other, value: "arXiv:2611.17334"}
