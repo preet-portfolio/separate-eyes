@@ -258,6 +258,8 @@ npm run dev
 Then open http://localhost:3000. `npm run build` writes the finished site to `website/out/` as plain files that any web
 server can host.
 
+The live website is built by Vercel from the `website/` folder. Every push to `main` updates it.
+
 ## Cite
 
 If you use this, please cite the original paper first:
